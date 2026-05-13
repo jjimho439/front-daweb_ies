@@ -6,12 +6,14 @@ import { Profesor } from '../models/profesor.model';
 import { Asignatura } from '../models/asignatura.model';
 import { Matricula } from '../models/matricula.model';
 
+import { environment } from '../../environments/environment';
+
 @Injectable({
   providedIn: 'root'
 })
 export class ApiService {
 
-  private baseUrl = '/api';
+  private baseUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) { }
 
