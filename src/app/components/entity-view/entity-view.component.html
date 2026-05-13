@@ -1,0 +1,10 @@
+<div class="table-header animate-fade-in">
+  <h2>Gestión de {{ entity | titlecase }}</h2>
+  <p>Listado completo de {{ entity }} registrados en el sistema.</p>
+</div>
+
+<app-data-table 
+  [data]="currentData" 
+  [columns]="currentColumns"
+  (rowSelected)="onRowSelected($event)">
+</app-data-table>

@@ -1,0 +1,31 @@
+<div class="detail-container animate-fade-in">
+  <div class="header-actions">
+    <a [routerLink]="['/', entity]" class="btn-back">
+      &larr; Volver a {{ entity | titlecase }}
+    </a>
+  </div>
+
+  <div *ngIf="loading" class="loading-state glass">
+    <p>Cargando detalles...</p>
+  </div>
+
+  <div *ngIf="error" class="error-state glass">
+    <p>Error al cargar el registro. Puede que no exista.</p>
+  </div>
+
+  <div *ngIf="!loading && !error && data" class="detail-card glass">
+    <div class="card-header">
+      <h2>Detalles del Registro</h2>
+      <p class="subtitle">Identificador: {{ id }}</p>
+    </div>
+    
+    <div class="card-body">
+      <div class="detail-row" *ngFor="let key of getKeys()">
+        <span class="detail-label">{{ key | titlecase }}:</span>
+        <span class="detail-value">
+          {{ isObject(data[key]) ? getObjectName(data[key]) : data[key] }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

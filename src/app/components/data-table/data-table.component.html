@@ -1,0 +1,23 @@
+<div class="table-container glass animate-fade-in" *ngIf="data.length > 0; else noData">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th *ngFor="let col of columns">{{ col | titlecase }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of data" (click)="onRowClick(row)">
+        <td *ngFor="let col of columns">
+          <!-- Render nested objects like Profesor in Asignatura -->
+          {{ isObject(row[col]) ? getObjectName(row[col]) : row[col] }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<ng-template #noData>
+  <div class="no-data glass animate-fade-in">
+    <p>No hay datos disponibles para mostrar.</p>
+  </div>
+</ng-template>

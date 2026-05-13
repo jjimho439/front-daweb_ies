@@ -1,0 +1,23 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-content glass animate-fade-in" (click)="$event.stopPropagation()">
+    
+    <div class="modal-header">
+      <h2>Detalles del Registro</h2>
+      <button class="close-btn" (click)="onClose()">&times;</button>
+    </div>
+    
+    <div class="modal-body">
+      <div class="detail-row" *ngFor="let key of getKeys()">
+        <span class="detail-label">{{ key | titlecase }}:</span>
+        <span class="detail-value">
+          {{ isObject(data[key]) ? getObjectName(data[key]) : data[key] }}
+        </span>
+      </div>
+    </div>
+    
+    <div class="modal-footer">
+      <button class="btn-primary" (click)="onClose()">Cerrar</button>
+    </div>
+
+  </div>
+</div>

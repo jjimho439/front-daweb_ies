@@ -1,0 +1,21 @@
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem 2rem 2rem;
+}
+
+.table-header {
+  margin-bottom: 2rem;
+}
+
+.table-header h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.table-header p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}

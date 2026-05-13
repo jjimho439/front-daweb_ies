@@ -1,0 +1,14 @@
+<nav class="banner glass">
+  <div class="logo animate-fade-in">
+    <h1>IES Alcores <span>Admin</span></h1>
+  </div>
+  <div class="nav-links">
+    <a 
+      *ngFor="let tab of tabs" 
+      [routerLink]="['/', tab]"
+      routerLinkActive="active"
+      class="nav-btn">
+      {{ tab | titlecase }}
+    </a>
+  </div>
+</nav>

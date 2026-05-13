@@ -34,4 +34,18 @@ export class ApiService {
   getMatriculas(): Observable<Matricula[]> {
     return this.http.get<Matricula[]>(`${this.baseUrl}/matricula`);
   }
+
+  // Obtener entidad específica por ID
+  getEntityById(entity: string, id: string | number): Observable<any> {
+    let apiPath = '';
+    switch(entity) {
+      case 'alumnos': apiPath = 'alumno'; break;
+      case 'profesores': apiPath = 'profesor'; break;
+      case 'asignaturas': apiPath = 'asignatura'; break;
+      case 'matriculas': apiPath = 'matricula'; break;
+      case 'departamentos': apiPath = 'departamento'; break;
+      default: apiPath = entity;
+    }
+    return this.http.get<any>(`${this.baseUrl}/${apiPath}/${id}`);
+  }
 }
